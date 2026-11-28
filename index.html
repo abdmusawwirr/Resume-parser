@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Parser</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container">
+  <h1>Automated Resume Parser</h1>
+  <p class="sub">Upload a PDF resume to extract candidate details and save them in PostgreSQL.</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="notice {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <section class="panel">
+    <h2>Upload a resume</h2>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+      <input type="file" name="resume" accept="application/pdf,.pdf" required>
+      <button type="submit">Parse and save</button>
+    </form>
+    <p class="sub small">PDFs with selectable text only. Scanned PDFs need OCR.</p>
+  </section>
+
+  <section class="panel">
+    <div class="heading-row"><h2>Saved candidates</h2><span>{{ candidates|length }} shown</span></div>
+    <form class="search" method="get">
+      <input name="q" value="{{ search }}" placeholder="Search name, email, or skills">
+      <button type="submit">Search</button>
+    </form>
+    {% if candidates %}
+      {% for person in candidates %}
+        <article class="candidate">
+          <h3>{{ person.full_name or "Name not detected" }}</h3>
+          <p><b>Email:</b> {{ person.email or "Not detected" }}</p>
+          <p><b>Phone:</b> {{ person.phone or "Not detected" }}</p>
+          <p><b>Skills:</b> {{ person.skills or "None detected" }}</p>
+          <p><b>Education:</b><br>{{ person.education or "Not detected" }}</p>
+          <p class="sub small">File: {{ person.original_filename }} · Added {{ person.created_at }}</p>
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="sub">No candidates yet. Upload a PDF to get started.</p>
+    {% endif %}
+  </section>
+  <p class="sub small">Privacy reminder: resumes contain personal information. Use test files while learning and restrict access before deploying.</p>
+</main>
+</body>
+</html>

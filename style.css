@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 28px 16px; background: #f1f4f8; color: #1d2939; font-family: system-ui, sans-serif; }
+.container { max-width: 850px; margin: auto; }
+h1 { margin-bottom: 5px; } h2 { font-size: 18px; margin-top: 0; }
+.sub { color: #667085; } .small { font-size: 12px; }
+.panel { background: white; padding: 22px; border-radius: 14px; margin: 18px 0; box-shadow: 0 5px 20px #1018280b; }
+form { display: flex; gap: 10px; flex-wrap: wrap; }
+input { flex: 1; min-width: 180px; padding: 11px; border: 1px solid #d0d5dd; border-radius: 8px; font: inherit; }
+button { border: 0; padding: 11px 16px; background: #294b91; color: white; border-radius: 8px; font: inherit; cursor: pointer; }
+.notice { padding: 12px; border-radius: 8px; margin: 12px 0; background: #eef2f7; }
+.notice.success { background: #e8f7ed; } .notice.error { background: #fff0ed; }
+.heading-row { display: flex; justify-content: space-between; align-items: center; }
+.heading-row span { color: #667085; font-size: 13px; }
+.search { margin-bottom: 16px; }
+.candidate { border-top: 1px solid #eaecf0; padding: 15px 0; overflow-wrap: anywhere; }
+.candidate h3 { margin: 0 0 8px; } .candidate p { margin: 5px 0; }
